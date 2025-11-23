@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ngp_code,access_ngp_code,importations.model_ngp_code,base.group_user,1,1,1,1
+access_cert,access_cert,importations.model_cert,base.group_user,1,1,1,1
+access_bank_fees,access_bank_fees,importations.model_bank_fees,base.group_user,1,1,1,1
+access_fret_fees,access_fret_fees,importations.model_fret_fees,base.group_user,1,1,1,1
+access_etude_prix,access_etude_prix,importations.model_etude_prix,base.group_user,1,1,1,1
+access_ligne_produit,access_ligne_produit,importations.model_ligne_produit,base.group_user,1,1,1,1
+access_ligne_produit_final,access_ligne_produit_final,importations.model_ligne_produit_final,base.group_user,1,1,1,1
+access_produit_cert,access_produit_cert,importations.model_produit_cert,base.group_user,1,1,1,1

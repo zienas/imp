@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="ligne_produit_final_tree_view" model="ir.ui.view">
+            <field name="name">Ligne Produit</field>
+            <field name="model">ligne.produit.final</field>
+            <field name="arch" type="xml">
+                <tree create="0" delete="False">
+                    <field name="devise_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="added_to_po" invisible="1"/>
+                    <button name="add_to_po" type="object" class="fa fa-cart-plus fagreen"
+                            attrs="{'invisible': [('added_to_po', '=', True)]}"/>
+                    <button name="no_action" type="object" class="fa fa-cart-plus fagray"
+                            attrs="{'invisible': [('added_to_po', '=', False)]}"/>
+                    <field name="name"/>
+                    <field name="qty" string="Qty"/>
+                    <field name="prix" widget="monetary" string="PU Achat"
+                           options="{'currency_field': 'devise_id'}"/>
+                    <field name="prix_revient" widget="monetary"/>
+                    <field name="marge" widget="percentage"/>
+                    <field name="prix_vente" widget="monetary"/>
+                    <field name="rendement_unit" widget="monetary"/>
+                    <field name="taux_rend" widget="percentage" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+        <record id="ligne_rpoduit_final_form_view" model="ir.ui.view">
+            <field name="name">Ligne Produit</field>
+            <field name="model">ligne.produit.final</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="name" class="bold"/>
+                    </header>
+                    <sheet>
+                        <group col="4">
+                            <field name="devise_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <group>
+                                <field name="prix_revient" widget="monetary"/>
+                            </group>
+                            <group>
+                                <field name="marge" widget="percentage"/>
+                            </group>
+                            <group>
+                                <field name="prix_vente" widget="monetary"/>
+                            </group>
+                            <group>
+                                <field name="rendement_unit" string="Rend. Unit." widget="monetary"/>
+                                <field name="taux_rend" widget="percentage"/>
+                            </group>
+                        </group>
+                        <!--                        <button name="goto_next" type="object" string="next"/>-->
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>        <!-- Ligne produit -->
+        <record id="ligne_produit_tree_view" model="ir.ui.view">
+            <field name="name">Ligne Produit</field>
+            <field name="model">ligne.produit</field>
+            <field name="priority">1</field>
+            <!--            <field name="context">{'group_by': 'code_ngp'}</field>-->
+            <field name="arch" type="xml">
+                <tree  editable="bottom">
+                    <field name="devise_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="val" invisible="1"/>
+                    <button type="object" name="validate"
+                            attrs="{'invisible':[('val', '=', True)]}"
+                            class="fa fa-arrow-circle-o-right fared"
+                            confirm="Valider cette ligne?"
+                    />
+                    <button type="object" name="no_action"
+                            class="fa fa-check-circle-o fagreen"
+                            attrs="{'invisible':[('val', '=', False)]}"
+                    />
+                    <button type="object" name="open_ligne_produit"
+                            class="fa fa-edit fagreen"
+                            attrs="{'invisible':['|', ('need_cert', '=', False), ('frais_cert', '=', 0)]}"
+                    />
+                    <button type="object" name="open_ligne_produit"
+                            attrs="{'invisible':['|', ('need_cert', '=', False), ('frais_cert', '!=', 0)]}"
+                            class="fa fa-edit fared"
+                    />
+                    <button type="object" name="no_action"
+                            attrs="{'invisible':[('need_cert', '=', True)]}"
+                            class="fa fa-edit fagray"
+                    />
+                    <button type="object" name="open_ligne_produit2"
+                            class="fa fa-list-alt fablue"
+                    />
+                    <field name="product_id"/>
+                    <field name="qty" string="Qty"/>
+                    <field name="prix" widget="monetary" string="PU Achat"
+                           options="{'currency_field': 'devise_id'}"/>
+                    <field name="msrp_price" widget="monetary" readonly="0"
+                           options="{'currency_field': 'devise_id'}" optional="hide"/>
+                    <field name="discount" widget="percentage"
+                           readonly="0" optional="hide"/>
+                    <field name="total_ligne" widget="monetary" string="PT Achat"
+                           options="{'currency_field': 'devise_id'}"/>
+                    <field name="prorata" widget="percentage" optional="show"/>
+                    <field name="frais_approche" widget="monetary" string="F. Appr." optional="show"/>
+                    <field name="prix_revient" widget="monetary" string="PRU" optional="show" class="blueCSB"/>
+                    <field name="code_ngp" string="NGP" optional="hide"/>
+                    <field name="need_cert" string="CERT?" optional="hide"/>
+                    <field name="ass_douane" string="Ass. D" widget="monetary" optional="show"/>
+                    <field name="frais_cert" string="F. CERT" optional="show"/>
+                </tree>
+            </field>
+        </record>
+        <record id="ligne_produit_form_view" model="ir.ui.view">
+            <field name="name">Ligne Produit</field>
+            <field name="model">ligne.produit</field>
+            <field name="priority">1</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code_ngp"/>
+                                <field name="need_cert"/>
+                            </group>
+                            <group attrs="{'invisible':[('need_cert', '=', False)]}">
+                                <field name="qty_vente" class="oe_inline"
+                                       attrs="{'invisible':[('need_cert', '=', False)]}"/>
+                                <field name="nbr_impor" class="oe_inline"
+                                       attrs="{'invisible':[('need_cert', '=', False)]}"/>
+                                <field name="frais_cert"/>
+                                <field name="est_frais_cert"/>
+                            </group>
+                            <button name="validate" type="object" string="validate" icon="fa-check"/>
+                        </group>
+                        <!--                        <notebook>-->
+                        <field name="cert_ids" attrs="{'invisible':[('need_cert', '=', False)]}"/>
+                        <!--                        </notebook>-->
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="ligne_produit_form_view_action" model="ir.actions.act_window">
+            <field name="name">Ligne Produit</field>
+            <field name="res_model">ligne.produit</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="ligne_produit_form_view"/>
+        </record>
+
+        <record id="ligne_produit_tree_view2" model="ir.ui.view">
+            <field name="name">Frais dédouanement</field>
+            <field name="model">ligne.produit</field>
+            <field name="priority">50</field>
+            <field name="arch" type="xml">
+                <tree  editable="bottom">
+                    <field name="devise_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <button type="object" name="open_ligne_produit2"
+                            string=" " icon="fa-edit"
+                            readonly="[('need_cert', '=', False)]"
+                            class="oe_inline"
+                    />
+                    <field name="product_id"/>
+                    <field name="qty" string="qty"/>
+                    <field name="prix" widget="monetary" string="PU Achat"
+                           options="{'currency_field': 'devise_id'}"/>
+                    <field name="total_ligne" widget="monetary" string="PT Achat"
+                           options="{'currency_field': 'devise_id'}"/>
+                    <field name="amount_droit_douane" widget="monetary" string="DD"
+                           class="oe_inline" optional="show"/>
+                    <field name="amount_tva" widget="monetary" string="TVA"
+                           class="oe_inline" optional="show"/>
+                    <field name="amount_air" widget="monetary" string="A/R"
+                           class="oe_inline" optional="show"/>
+                    <field name="amount_conso" widget="monetary" string="Conso."
+                           class="oe_inline" optional="hide"/>
+                    <field name="amount_fodec" widget="monetary" string="FODEC"
+                           class="oe_inline" optional="hide"/>
+                    <field name="amount_envir" widget="monetary" string="Envir."
+                           class="oe_inline" optional="hide"/>
+                    <field name="amount_dcela" widget="monetary" string="DCELA"
+                           class="oe_inline" optional="hide"/>
+                    <field name="amount_rpd" widget="monetary" string="RPD"
+                           class="oe_inline" optional="show"/>
+                </tree>
+            </field>
+        </record>
+        <record id="ligne_produit_form_view2" model="ir.ui.view">
+            <field name="name">Frais dédouanement</field>
+            <field name="model">ligne.produit</field>
+            <field name="priority">2</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="marge" widget="percentage" class="oe_inline"/>
+                        </group>
+                        <group col="4">
+                            <field name="devise_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <group string="Prix">
+                                <field name="prix_revient" widget="monetary"
+                                       string="PRU" class="blueCSB oe_inline bold"/>
+                                <field name="pru_air" widget="monetary"
+                                       class="blueCSB oe_inline"/>
+                                <field name="pru_tva" widget="monetary"
+                                       class="blueCSB oe_inline"/>
+                                <field name="pru_tva_air" widget="monetary"
+                                       class="blueCSB oe_inline"/>
+                                <field name="qty" string="qty" readonly="1"/>
+                                <field name="prix" widget="monetary" string="PU Achat"
+                                       options="{'currency_field': 'devise_id'}"/>
+                                <field name="total_ligne" widget="monetary" string="PT Achat"
+                                       options="{'currency_field': 'devise_id'}"/>
+                                <field name="prix_tnd" widget="monetary"/>
+                                <field name="total_ligne_tnd" widget="monetary"/>
+                            </group>
+                            <group string="Prix Vente">
+                                <field name="prix_vente" widget="monetary"
+                                       class="oe_inline greenCSB bold"/>
+                                <field name="pvu_air" widget="monetary"
+                                       class="oe_inline greenCSB"/>
+                                <field name="pvu_tva" widget="monetary"
+                                       class="oe_inline greenCSB"/>
+                                <field name="pvu_tva_air" widget="monetary"
+                                       class="oe_inline greenCSB"/>
+                            </group>
+                            <group string="Rendement">
+                                <field name="rendement" widget="monetary"
+                                       class="oe_inline blueCSB bold"/>
+                                <field name="rend_air" widget="monetary"
+                                       class="oe_inline blueCSB"/>
+                                <field name="rend_tva" widget="monetary"
+                                       class="oe_inline blueCSB"/>
+                                <field name="rend_tva_air" widget="monetary"
+                                       class="oe_inline blueCSB"/>
+                            </group>
+                            <group string="Charges">
+                                <field name="amount_droit_douane" widget="monetary" string="DD"
+                                       class="oe_inline"/>
+                                <field name="amount_tva" widget="monetary" string="TVA"
+                                       class="oe_inline"/>
+                                <field name="amount_air" widget="monetary" string="A/R"
+                                       class="oe_inline"/>
+                                <field name="amount_conso" widget="monetary" string="Conso."
+                                       class="oe_inline"/>
+                                <field name="amount_fodec" widget="monetary" string="FODEC"
+                                       class="oe_inline"/>
+                                <field name="amount_envir" widget="monetary" string="Envir."
+                                       class="oe_inline"/>
+                                <field name="amount_dcela" widget="monetary" string="DCELA"
+                                       class="oe_inline"/>
+                                <field name="amount_rpd" widget="monetary" string="RPD"
+                                       class="oe_inline"/>
+                                <field name="frais_approche" widget="monetary" string="Total FA"
+                                       class="oe_inline redCSB"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+<!--        <record id="ligne_produit_form_view_action_2" model="ir.actions.act_window">-->
+        <record id="ligne_produit_form_view_action2" model="ir.actions.act_window">
+            <field name="name">Ligne Produit</field>
+            <field name="res_model">ligne.produit</field>
+            <field name="view_mode">form</field>
+            <!--            <field name="context">{'group_by':'code_ngp'}</field>-->
+            <!--            <field name="domain">[('active', '=', True)]</field>-->
+            <field name="target">new</field>
+            <field name="view_id" ref="ligne_produit_form_view2"/>
+        </record>
+
+    </data>
+</odoo>
+
+        <!--        <record id="ligne_produit_search_view" model="ir.ui.view">-->
+        <!--            <field name="name">Ligne Produit</field>-->
+        <!--            <field name="model">ligne.produit</field>-->
+        <!--            <field name="arch" type="xml">-->
+        <!--                <search>-->
+        <!--                    <field name="devise_id" invisible="1"/>-->
+        <!--                    <field name="currency_id" invisible="1"/>-->
+        <!--                    <field name="product_id"/>-->
+        <!--                    <field name="qty" string="Qty"/>-->
+        <!--                    <field name="prix" widget="monetary" string="PU Achat"-->
+        <!--                           options="{'currency_field': 'devise_id'}"/>-->
+        <!--                    <field name="total_ligne" widget="monetary" string="PT Achat"-->
+        <!--                           options="{'currency_field': 'devise_id'}"/>-->
+        <!--                    <field name="prorata" widget="percentage"/>-->
+        <!--                    <field name="frais_approche" widget="monetary"/>-->
+        <!--                    <field name="code_ngp" string="NGP"/>-->
+        <!--                    <field name="need_cert" string="CERT?"/>-->
+        <!--                    <field name="ass_douane" string="Ass Douane" widget="monetary"/>-->
+        <!--                    <field name="frais_cert" string="Frais CERT"/>-->
+        <!--                </search>-->
+        <!--            </field>-->
+        <!--        </record>-->
+
+
+        <!--        <record id="ligne_produit_form_view_action2" model="ir.actions.act_window">-->
+        <!--            <field name="name">Ligne Produit</field>-->
+        <!--            <field name="res_model">ligne.produit</field>-->
+        <!--            <field name="view_mode">tree,form</field>-->
+        <!--&lt;!&ndash;            <field name="context">{'group_by':'code_ngp'}</field>&ndash;&gt;-->
+        <!--&lt;!&ndash;            <field name="domain">[('active', '=', True)]</field>&ndash;&gt;-->
+        <!--            <field name="target">new</field>-->
+        <!--            <field name="view_id" ref="ligne_produit_form_view2"/>-->
+        <!--        </record>-->

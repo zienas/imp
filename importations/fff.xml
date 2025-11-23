@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- CERT Operations -->
+        <record id="cert_op_tree_view" model="ir.ui.view">
+            <field name="name">CERT Opérations</field>
+            <field name="model">cert.op</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom" edit="1">
+                    <field name="name"/>
+                    <field name="prix" widget="monetary"/>
+                    <field name="currency_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+        <record id="cert_op_form_view" model="ir.ui.view">
+            <field name="name">CERT Opérations</field>
+            <field name="model">cert.op</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="prix" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="cert_op_tree_view_action" model="ir.actions.act_window">
+            <field name="name">CERT Opérations</field>
+            <field name="res_model">cert.op</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="cert_op_tree_view"/>
+        </record>
+    </data>
+</odoo>

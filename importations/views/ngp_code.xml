@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="code_ngp_tree_view" model="ir.ui.view">
+            <field name="name">Table des NGP</field>
+            <field name="model">ngp.code</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="code_ngp"/>
+                    <field name="droit_douane" widget="percentage"/>
+                    <field name="tva" widget="percentage"/>
+                    <field name="rpd" optional="hide" widget="percentage"/>
+                    <field name="air" optional="hide" widget="percentage"/>
+                    <field name="conso" optional="hide" widget="percentage"/>
+                    <field name="envir" optional="hide" widget="percentage"/>
+                    <field name="dcela" optional="hide" widget="percentage"/>
+                    <field name="fodec" optional="hide" widget="percentage"/>
+                    <field name="need_cert" optional="hide" string="CERT"/>
+                    <field name="dangereux" optional="hide" string="DGX"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ngp_form_view" model="ir.ui.view">
+            <field name="name">Table des NGP</field>
+            <field name="model">ngp.code</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group col="4">
+                            <group string="Description" colspan="2">
+                                <group style="width:60%;">
+                                <field  name="name"/>
+                                <field name="code_ngp"/>
+                                <field name="description"/>
+                                </group>
+                            <group style="width:40%;">
+                                <field name="need_cert"/>
+                                <field name="dangereux"/>
+                                </group>
+                            </group>
+                            <group string="Droits">
+                                <field name="droit_douane" widget="percentage" class="oe_inline"/>
+                                <field name="tva" widget="percentage" class="oe_inline"/>
+<!--                                <field name="tax" widget="percentage" class="oe_inline"/>-->
+<!--                                <field name="account_tax_id" class="oe_inline"/>-->
+                                <field name="rpd" widget="percentage" class="oe_inline"/>
+                                <field name="air" widget="percentage" class="oe_inline"/>
+                            </group>
+                            <group string="Autres droits">
+                                <field name="conso" widget="percentage" class="oe_inline"/>
+                                <field name="fodec" widget="percentage" class="oe_inline"/>
+                                <field name="envir" widget="percentage" class="oe_inline"/>
+                                <field name="dcela" widget="percentage" class="oe_inline"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+       <record id="ngp_tree_view_action" model="ir.actions.act_window">
+            <field name="name">Table des NGP</field>
+            <field name="res_model">ngp.code</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="code_ngp_tree_view"/>
+        </record>
+
+        <record id="ngp_search_view" model="ir.ui.view">
+            <field name="name">Table des NGP</field>
+            <field name="model">ngp.code</field>
+            <field name="arch" type="xml">
+                <search>
+                    <filter string="CERT" name="need_cert" domain="[('need_cert', '=', True)]"/>
+                    <filter string="Dangereux" name="dangereux" domain="[('dangereux', '=', True)]"/>
+                    <filter string="A/R" name="air" domain="[('air','!=','0')]"/>
+<!--                    <separator/>-->
+<!--                    <filter string="Payé" name="is_paid" domain="[('is_paid','=',True)]"/>-->
+<!--                    <filter string="Non Payé" name="is_paid" domain="[('is_paid','=',False)]"/>-->
+<!--                    <separator/>-->
+                    <!--                    <filter string="Current Month"-->
+                    <!--                            name="date_dep"-->
+                    <!--&lt;!&ndash;                            domain="[(‘date_dep’,'&lt;',(context_today()+relativedelta(months=1)).strftime('%%Y-%%m-01')), (‘date_month’,'&gt;=',time.strftime('%%Y-%%m-01'))]"&ndash;&gt;-->
+                    <!--                            domain="[('date_dep', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00')), ('date_dep', '&lt;=' , datetime.datetime.strftime('%Y-%m-%d 23/59/59'))]"-->
+                    <!--                    />-->
+<!--                    <filter icon="terp-go-month" string="Month" help="Current month" name="Month"-->
+<!--                            domain="[('date_dep', '&lt;=',-->
+<!--                            (datetime.date.today()+relativedelta(day=31)).strftime('%Y-%m-%d')),('date_dep', '&gt;=',-->
+<!--                            (datetime.date.today()-relativedelta(day=1)).strftime('%Y-%m-%d'))]"-->
+<!--                    />-->
+<!--                    <filter string="Prev Month" name="prev_month"-->
+<!--                            domain="[('date_dep','&gt;=',-->
+<!--                            (context_today()-relativedelta(months=1)).strftime('%Y-%m-01')),-->
+<!--                            ('date_dep','&lt;',time.strftime('%Y-%m-01'))]"-->
+<!--                    />-->
+
+
+                    <group expand="0" string="Group By">
+                        <filter string="NGP" name="group_by_code_ngp"
+                                context="{'group_by':'code_ngp'}"/>
+<!--                        <filter string="CERT" name="group_by_cert"-->
+<!--                                context="{'group_by':'need_cert'}"/>-->
+<!--                        <filter string="Dangereux" name="group_by_dgx"-->
+<!--                                context="{'group_by':'dangereux'}"/>-->
+                    </group>
+
+                    <searchpanel>
+<!--                        <field name="code_ngp" icon="fa-tags" groupby="group_by_code_ngp= limit=0"/>-->
+<!--                        <field name="need_cert" icon="fa-tachometer" groupby="group_by_cert" limit="0"/>-->
+<!--                        <field name="dangereux" icon="fa-exclamation-triangle" groupby="group_by_dgx" limit="0"/>-->
+                    </searchpanel>
+
+                </search>
+            </field>
+        </record>
+
+    </data>
+</odoo>

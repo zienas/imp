@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Etude Prix -->
+        <record id="etude_prix_tree_view" model="ir.ui.view">
+            <field name="name">Etude de Prix</field>
+            <field name="model">etude.prix</field>
+            <field name="arch" type="xml">
+                <tree decoration-info="status=='order'"
+                      decoration-success="status=='receive'"
+                      decoration-danger="status=='study'"
+                >
+                    <field name="devise_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="name" string="Référence"/>
+                    <field name="partner_id" readonly="1"/>
+                    <field name="client_id" readonly="1" optional="show" icon=""
+                           attrs="{'invisible':[('destination', '=', 'stock')]}"/>
+                    <field name="prix_achat" string="PA" widget="monetary"/>
+                    <field name="prix_achat_dev" string="PA Dev." widget="monetary"
+                           options="{'currency_field': 'devise_id'}" optional="show"/>
+                    <field name="cout_total" string="Coût T." widget="monetary" optional="hide"/>
+                    <field name="destination" string="Dest." optional="hide"/>
+                    <field name="status" string="Etat" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+        <record id="etude_prix_form_view" model="ir.ui.view">
+            <field name="name">Etude de Prix</field>
+            <field name="model">etude.prix</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="status" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <span>Exo  </span>
+                            <field name="exo" widget="boolean_toggle"/>
+                            <span>Cession  </span>
+                            <field name="cession" widget="boolean_toggle"/>
+                            <span>EU  </span>
+                            <field name="ce" widget="boolean_toggle"/>
+                        </div>
+                        <group col="3">
+                            <group string="Références" style="width:45%;">
+                                <field name="name"/>
+                                <field name="description"/>
+                                <field name="devise_id"/>
+                                <field name="partner_id"/>
+                                <field name="destination"/>
+                                <field name="client_id"
+                                       attrs="{'invisible':[('destination', '=', 'stock')]}"/>
+                            </group>
+                            <group string="Coûts" style="width:30%;">
+                                <field name="currency_id" invisible="1"/>
+                                <field name="prix_achat" widget="monetary" class="oe_inline redCSB bold"/>
+                                <field name="taux" class="oe_inline"/>
+                                <field name="prix_achat_dev" widget="monetary" class="oe_inline redCSB bold"
+                                       options="{'currency_field': 'devise_id'}"/>
+                                <field name="cout_total" widget="monetary" class="oe_inline blueCSB bold"/>
+                                <field name="ass_douane" widget="monetary" class="oe_inline blueCSBnBG"/>
+                            </group>
+                            <group string="Frais d'Approche" style="width:25%;">
+                                <field name="total_bank_fees" widget="monetary"/>
+                                <field name="total_fret_fees" widget="monetary" class="oe_inline redCSBnBG"/>
+                                <field name="cout_cert" widget="monetary" class="oe_inline redCSBnBG"/>
+                                <field name="assurance" widget="monetary" class="oe_inline redCSBnBG"/>
+                                <field name="frais_approche" widget="monetary" class="oe_inline blueCSBnBG"/>
+                                <field name="total_douanier" widget="monetary" class="oe_inline redCSB bold"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Produits">
+                                <field name="ligne_produit_ids"
+                                       context="{'tree_view_ref': 'importations.ligne_produit_tree_view',
+                                       'form_view_ref': 'importations.ligne_produit_form_view'}"/>
+                            </page>
+                            <page string="Frais Bancaires">
+                                <group>
+                                    <field name="total_bank_fees" widget="monetary"/>
+                                </group>
+<!--                                <field name="frais_ids" domain="[('type', '=', 'bank')]"/>-->
+                                <field name="bank_fees_ids"/>
+                            </page>
+                            <page string="Frais de Transport">
+                                <group>
+                                    <field name="total_fret_fees" widget="monetary" class="oe_inline"/>
+                                    <field name="fret_ext" widget="monetary" class="oe_inline"/>
+                                </group>
+<!--                                <field name="frais_ids" domain="[('type', '=', 'fret')]"/>-->
+                                <field name="fret_fees_ids"/>
+                            </page>
+                            <page string="Frais de Dédouanement">
+                                <group>
+                                    <group style="width:40%">
+                                        <field name="cout_transit" widget="monetary" class="oe_inline"/>
+                                        <field name="total_douanier" widget="monetary" class="oe_inline redCSB"/>
+                                        <button type="action" class="fa fa-solid fa-user-circle-o fablue"
+                                                name="%(importations.ligne_produit_form_view_action2)d" string="Douane"/>
+                                        <button type="object" class="fa fa-solid fa-user-circle-o fablue"
+                                                name="open_ligne_produit" string="Douane"/>
+                                    </group>
+                                    <group string="Totaux dédouanement" style="width:60%">
+                                        <group>
+                                            <field name="total_dd" class="oe_inline" widget="monetary"/>
+                                            <field name="total_tva" class="oe_inline" widget="monetary"/>
+                                            <field name="total_air" class="oe_inline" widget="monetary"/>
+                                            <field name="total_rpd" class="oe_inline" widget="monetary"/>
+                                        </group>
+                                        <group>
+                                            <field name="total_conso" class="oe_inline" widget="monetary"/>
+                                            <field name="total_envir" class="oe_inline" widget="monetary"/>
+                                            <field name="total_fodec" class="oe_inline" widget="monetary"/>
+                                            <field name="total_dcela" class="oe_inline" widget="monetary"/>
+                                        </group>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Final">
+                                <button type="object" class="fa fa-shopping-cart fablue"
+                                        attrs="{'invisible':[('status', '!=', 'study')]}"
+                                        name="new_order"  confirm="Créer Bon de commande?"/>
+                                <button type="object" class="fa fa-shopping-cart fagray"
+                                        attrs="{'invisible':[('status', '=', 'study')]}"
+                                        name="no_action"/>
+                                <button type="object" class="fa fa-cart-arrow-down fagray"
+                                        attrs="{'invisible':[('status', '=', 'order')]}"
+                                        name="no_action"/>
+                                <button type="object" class="fa fa-cart-arrow-down fagreen"
+                                        attrs="{'invisible':[('status', '!=', 'order')]}"
+                                        name="receive_now" confirm="Recevoir l'article?"/>
+                                <button type="object" class="fa fa-ban fared"
+                                        attrs="{'invisible':[('status', '=', 'study')]}"
+                                        name="re_open" confirm="Revenir à l'état 'Etude'?"/>
+                                <button type="object" class="fa fa-ban fagray"
+                                        attrs="{'invisible':[('status', '!=', 'study')]}"
+                                        name="no_action"/>
+                                <field name="ligne_produit_final_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="etude_prix_tree_view_action" model="ir.actions.act_window">
+            <field name="name">Etude de Prix</field>
+            <field name="res_model">etude.prix</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="etude_prix_tree_view"/>
+        </record>
+    </data>
+</odoo>

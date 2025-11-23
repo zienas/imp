@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="frais_tree_view" model="ir.ui.view">
+            <field name="name">Frais</field>
+            <field name="model">frais</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="prix"/>
+                    <field name="type"/>
+                </tree>
+            </field>
+        </record>
+        <record id="frais_form_view" model="ir.ui.view">
+            <field name="name">Frais</field>
+            <field name="model">frais</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="prix"/>
+                            <field name="type"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="frais_search_view" model="ir.ui.view">
+            <field name="name">Frais</field>
+            <field name="model">frais</field>
+
+            <field name="arch" type="xml">
+                <search>
+                    <group expand="1" string="Group By">
+                        <filter name="group_by_type" string="Type frais"
+                                context="{'group_by': 'type'}"
+                        />
+                    </group>
+                    <searchpanel>
+                        <field name="type"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+        <record id="frais_tree_action" model="ir.actions.act_window">
+            <field name="name">Frais</field>
+            <field name="res_model">frais</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="frais_tree_view"/>
+        </record>
+    </data>
+</odoo>

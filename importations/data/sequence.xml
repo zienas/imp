@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+    <!-- Sequences for purchase.order -->
+        <record id="seq_etude_prix_mcex" model="ir.sequence">
+            <field name="name">Eutde prix MCex</field>
+            <field name="code">etude.prix</field>
+<!--            <field name="prefix">RS</field>-->
+            <field name="prefix">EP%(month)s%(range_year)s.</field>
+            <field name="suffix">/MCEx</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="1"/>
+        </record>
+        <record id="seq_etude_prix_d3s" model="ir.sequence">
+            <field name="name">Etude prix D3S</field>
+            <field name="code">etude.prix</field>
+<!--            <field name="prefix">RS</field>-->
+            <field name="prefix">EP%(month)s%(range_year)s.</field>
+            <field name="suffix">/D3S</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="2"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="code_ngp_view" model="ir.ui.view">
+        <field name="name">Codes NGP</field>
+        <field name="model">product.product</field>
+<!--        <field name="inherit_id" ref="product.product_template_only_form_view"/>-->
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='invoicing']" position="after">
+                <page string="Importation">
+                    <group col="1">
+                        <group col="4">
+                            <group>
+<!--                                                            <field name="four_id"/>-->
+                                <field name="devise_id" class="oe_inline"/>
+                            </group>
+                            <group>
+                                <field name="msrp_price" class="oe_inline"
+                                       widget="monetary" options="{'currency_field': 'devise_id'}"/>
+                            </group>
+                            <group>
+                                <field name="discount" class="oe_inline"
+                                       widget="percentage"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Code NGP" style="width:25%;">
+                                <field name="code_ngp_id"/>
+                                <field name="need_cert"/>
+                                <field name="dangereux"/>
+                            </group>
+                            <group string="Taux" style="width:75%;">
+                                <group>
+                                    <field name="droit_douane" widget="percentage"/>
+                                    <field name="tva" widget="percentage"/>
+                                    <field name="rpd" widget="percentage"/>
+                                    <field name="air" widget="percentage"/>
+                                </group>
+                                <group>
+                                    <field name="conso" widget="percentage"/>
+                                    <field name="fodec" widget="percentage"/>
+                                    <field name="envir" widget="percentage"/>
+                                    <field name="dcela" widget="percentage"/>
+                                </group>
+                            </group>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

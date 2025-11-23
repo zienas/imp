@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="bank_fees_tree_view" model="ir.ui.view">
+            <field name="name">Frais Bancaires</field>
+            <field name="model">bank.fees</field>
+<!--            <field name="context">[('type': 'bank')]</field>-->
+            <field name="arch" type="xml">
+<!--                <tree edit="1" editable="bottom" create="1">-->
+                <tree create="1">
+                    <field name="name"/>
+                    <field name="montant" widget="monetary"/>
+                    <field name="currency_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+        <record id="bank_fees_form_view" model="ir.ui.view">
+            <field name="name">Frais Bancaires</field>
+            <field name="model">bank.fees</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="montant" widget="monetary" class="oe_inline"/>
+                            <field name="description"/>
+<!--                                   attrs="{'invisible':[('name', '!=', 'autre')]}"/>-->
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="bank_fees_tree_view_action" model="ir.actions.act_window">
+            <field name="name">Frais Bancaires</field>
+            <field name="res_model">bank.fees</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="bank_fees_tree_view"/>
+        </record>
+    </data>
+</odoo>

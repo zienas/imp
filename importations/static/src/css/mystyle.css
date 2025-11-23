@@ -1,0 +1,54 @@
+.blueCSB {
+    color:blue;
+    border:2px solid blue;
+    text-align:center;
+    background:lightblue;
+    padding:2px;
+}
+.blueCSBnBG {
+    color:blue;
+    border:2px solid blue;
+    text-align:center;
+    padding:2px;
+}
+.redCSB {
+    color:red;
+    border:2px solid red;
+    text-align:center;
+    background:rgb(250,200,200);
+    padding:2px;
+}
+.redCSBnBG {
+    color:red;
+    border:2px solid red;
+    text-align:center;
+    padding:2px;
+}
+.greenCSB {
+    color:green;
+    border:2px solid green;
+    text-align:center;
+    background:lightgreen;
+    padding:2px;
+}
+.greenCSBnBG {
+    color:green;
+    border:2px solid green;
+    text-align:center;
+    padding:2px;
+}
+.fared{
+    color:red;
+}
+.fagreen{
+    color:green;
+}
+.fagray{
+    color:gray;
+}
+.fablue{
+    color:blue;
+}
+.bold{
+    font-weight: bold;
+}

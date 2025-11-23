@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- CERT -->
+        <record id="cert_tree_view" model="ir.ui.view">
+            <field name="name">CERT</field>
+            <field name="model">cert</field>
+            <field name="arch" type="xml">
+<!--                <tree editable="bottom" edit="1" create="1">-->
+                <tree create="1">
+                    <field name="name"/>
+<!--                    <field name="cert_op_id"/>-->
+                    <field name="prix_ht" widget="monetary"/>
+                    <field name="tva" optional="show" widget="percentage"/>
+                    <field name="prix_total" widget="monetary" optional="show"/>
+                    <field name="currency_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+        <record id="cert_form_view" model="ir.ui.view">
+            <field name="name">CERT</field>
+            <field name="model">cert</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+<!--                            <field name="cert_op_id"/>-->
+                            <field name="prix_ht" widget="monetary" class="oe_inline"/>
+                            <field name="tva" widget="percentage" class="oe_inline"/>
+                            <field name="prix_total" widget="monetary" class="oe_inline"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="cert_tree_view_action" model="ir.actions.act_window">
+            <field name="name">CERT</field>
+            <field name="res_model">cert</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="cert_tree_view"/>
+        </record>
+    </data>
+</odoo>
+

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+	<menuitem name="Import" id="import_root_menu"/>
+		<menuitem name="Etude Prix" id="import_etude_prix_main_menu"
+				  parent="import_root_menu" sequence="10"
+		/>
+			<menuitem name="Etude Prix" id="import_etude_prix_menu"
+					  parent="import_etude_prix_main_menu"
+					  action="etude_prix_tree_view_action"
+			/>
+<!--			<menuitem name="Calcul Prix" id="import_calcul_prix_menu"-->
+<!--					  parent="import_etude_prix_main_menu"-->
+<!--					  action="etude_prix_tree_view_action2"-->
+			/>
+		<menuitem name="Settings" id="import_settings_menu"
+				  parent="import_root_menu" sequence="20"
+		/>
+			<menuitem name="NGP" id="ngp_menu"
+					  parent="import_settings_menu"
+					  action="ngp_tree_view_action" sequence="10"
+			/>
+<!--			<menuitem name="Type Frais" id="frais_menuid"-->
+<!--					  parent="import_settings_menu"-->
+<!--					  action="frais_tree_action" sequence="20"-->
+<!--			/>-->
+			<menuitem name="CERT" id="cert_menu"
+					  parent="import_settings_menu"
+					  action="cert_tree_view_action" sequence="30"
+			/>
+<!--				<menuitem name="Opérations" id="cert_op_menu"-->
+<!--						  parent="cert_menu"-->
+<!--						  action="cert_op_tree_view_action"-->
+<!--				/>-->
+			<menuitem name="Frais bancaires" id="bank_fees_menu"
+					  parent="import_settings_menu"
+					  action="bank_fees_tree_view_action" sequence="40"
+			/>
+			<menuitem name="Fret" id="fret_main_menu"
+					  parent="import_settings_menu"
+					  action="fret_fees_tree_view_action" sequence="50"
+			/>
+<!--				<menuitem name="Fret" id="fret_menu" parent="fret_main_menu" action="fret_tree_view_action"/>-->
+<!--				<menuitem name="Fret Fees" id="fret_fees_menu" parent="fret_main_menu" action="fret_fees_tree_view_action"/>-->
+<!--				<menuitem name="Fret Types" id="fret_types_menu" parent="fret_main_menu" action="fret_types_tree_view_action"/>-->
+</odoo>
+<!--sequence="100"/> -->
